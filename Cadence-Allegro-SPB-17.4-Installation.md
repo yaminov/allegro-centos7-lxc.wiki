@@ -31,3 +31,11 @@ export PATH
 export DISPLAY=:0.0
 export CDS_LIC_FILE=5280@localhost
 ```
+
+### Проверка конфигурации
+
+Выполняется при помощи утилиты checkSysConf, которая устанавливается вместе с Allegro
+```
+[cad@centos7 ~]$ checkSysConf SPB17.2
+```
+Все пункты в Validating PACKAGE requirements должны быть PASS, кроме CURL, который может быть FAIL, но это некритично.

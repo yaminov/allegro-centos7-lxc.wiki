@@ -37,3 +37,20 @@ bash-4.2# df -h /
 Filesystem        Size  Used Avail Use% Mounted on
 /dev/lxc/centos7   25G  487M   23G   3% /
 ```
+Далее необходимо установить минимальный набор пакетов, создать пользователя cad и добавить его в группу wheel (аналог sudoers в ubuntu):
+```
+bash-4.2# yum install -y sudo mc nano bash-completion bash-completion-extras
+bash-4.2# adduser cad
+bash-4.2# passwd cad
+bash-4.2# usermod -a -G wheel cad
+bash-4.2# exit
+```
+После этого можно запустить консоль и авторизоваться под пользователем cad:
+```
+sudo lxc-console centos7
+
+CentOS Linux 7 (Core)
+Kernel 5.4.0-65-generic on an x86_64
+
+centos7 login:
+```

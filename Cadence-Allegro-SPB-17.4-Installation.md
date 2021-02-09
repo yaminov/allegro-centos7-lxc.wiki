@@ -31,7 +31,6 @@ export PATH
 export DISPLAY=:0.0
 export CDS_LIC_FILE=5280@localhost
 ```
-
 ### Проверка конфигурации
 
 Выполняется при помощи утилиты checkSysConf, которая устанавливается вместе с Allegro
@@ -39,3 +38,13 @@ export CDS_LIC_FILE=5280@localhost
 [cad@centos7 ~]$ checkSysConf SPB17.2
 ```
 Все пункты в Validating PACKAGE requirements должны быть PASS, кроме CURL, который может быть FAIL, но это некритично.
+
+### Запуск
+
+Сначала нужно запустить сервер лицензии:
+```
+lmgrd -c /path/to/license/file
+```
+После этого можно запускать нужный инструментарий
+1) allegro - редактор PCB
+2) syscap  - схемный редактор

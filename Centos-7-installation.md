@@ -79,4 +79,4 @@ lxc.cgroup.devices.allow = a
 ```
 lxc.mount.entry = /opt mnt/opt none bind,create=dir 0 0
 ```
-После загрузки контейнера, в /mnt/opt будет отображаться /opt хостовой системы
+После загрузки контейнера, в /mnt/opt будет доступна /opt хостовой системы

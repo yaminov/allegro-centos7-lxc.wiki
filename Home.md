@@ -6,4 +6,5 @@
 sudo apt install lxc lvm2
 ```
 ## [Подготовка контейнера с Centos 7](centos-7-container-setup)
+## [Автоматизация работы с хранилищем ФС контейнера](LVM-storage-automation)
 

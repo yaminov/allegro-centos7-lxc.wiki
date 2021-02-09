@@ -9,7 +9,7 @@ sudo losetup -d /dev/loop11
 sudo losetup /dev/loop11 allegro.img
 ```
 Чтобы не приходилось это делать каждый раз вручную, можно создать systemd-юнит для автоматизации процесса. Для этого необходимо создать файл /etc/systemd/system/lxc-backend.service со следующим содержимым:
-{code::title=Commands|borderStyle=solid}
+```
 [Unit]
 Description=LVM backend for LXC storage
 
@@ -31,7 +31,7 @@ Type=oneshot
 
 [Install]
 WantedBy=local-fs-pre.target
-{code}
+```
 
 В данном случае образ allegro.img лежит на отдельном разделе /opt. Поэтому перед монтированием образа в loopback-устройство необходимо дождаться монтирования /opt в соответствующую директорию файловой системы. Вполне вероятно, что на другой машине с другой конфигурацией устройств и проч. systemd-юнит должен быть изменен соответствующим образом. Далее необходимо разрешить запуск юнита systemd:
 ```

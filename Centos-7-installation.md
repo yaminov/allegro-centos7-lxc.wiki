@@ -1,1 +1,39 @@
-1
+Установка OC Centos 7 производится при помощи следующей команды:
+```
+sudo lxc-create -n centos7 -t download -B lvm -- d centos -r 7 -a amd64
+```
+
+Данная команда создаст контейнер с именем centos7, в который будет установлена ОС CentOS 7 x86_64. в качестве бэкенда для файлового хранилища используется LVM. Если имя созданной виртуальной группы отличается от lxc, то необходимо его явно задать при помощи ключа \--vgname. LXC создаст в виртуальной группе логический раздел, имя которого будет совпадать с именем контейнера. Для того чтобы посмотреть список созданных логических разделов используется команда lvs:
+```
+sudo lvs
+  LV      VG  Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  centos7 lxc -wi-a----- 1,00g
+```
+Также можно посмотреть список установленных контейнеров:
+```
+sudo lxc-ls -f
+  NAME    STATE    AUTOSTART GROUPS IPV4 IPV6 UNPRIVILEGED
+  centos7 STOPPPED 0         -      -    -    false
+```
+Управление контейнером осуществляется при помощи следующих команд:
+```
+sudo lxc-start centos7 # запуск контейнера
+sudo lxc-stop centos7 # остановка контейнера
+sudo lxc-attach centos7 # сессия суперпользователя
+sudo lxc-console centos7 # терминал контейнера
+```
+Из вывода команды lvs видно, что размер логического раздела равен 1ГБ, что недостаточно для установки всех необходимых приложений, поэтому нужно расширить логический раздел до размера образа:
+```
+sudo lvextend -l +100%FREE /dev/lxc/centos7
+sudo e2fsck -f /dev/lxc/centos7
+sudo resize2fs /dev/lxc/centos7
+```
+При помощи команды lvs можно убедиться, что логический раздел centos7 увеличился до размера образа. Также можно запустить контейнер и в его консоли посмотреть размер дискового пространства:
+```
+sudo lxc-start centos7
+sudo lxc-attach centos7
+
+bash-4.2# df -h /
+Filesystem        Size  Used Avail Use% Mounted on
+/dev/lxc/centos7   25G  487M   23G   3% /
+```

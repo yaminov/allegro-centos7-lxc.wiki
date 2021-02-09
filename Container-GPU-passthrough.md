@@ -43,11 +43,8 @@ lxc.mount.entry = /dev/dri dev/dri none bind,optional,create=dir
 
 #### Nvidia GPU
 
-
-
-1) Для этого необходимо узнать версию драйвера NVIDIA, установленного на хосте при помощи команды nvidia-smi
-
-{code::title=Commands|borderStyle=solid}
+Необходимо узнать версию драйвера NVIDIA, установленного в хостовой ОС при помощи команды nvidia-smi
+```
 Tue Dec 10 17:45:34 2019
 +-----------------------------------------------------------------------------+
 | NVIDIA-SMI 435.21       Driver Version: 435.21       CUDA Version: 10.1     |
@@ -65,50 +62,33 @@ Tue Dec 10 17:45:34 2019
 |=============================================================================|
 |    0      2156      G   /usr/lib/xorg/Xorg                           229MiB |
 +-----------------------------------------------------------------------------+
-{code}
-
-В данном случае версия драйвера 435.21. Необходимо скачать драйвер с такой же версией с сайта NVIDIA
-
-2) Определяем номера драйверов, ассоциированных с графическими устройствами в хостовой системе - это 195, 234 и 226
-
-{code::title=Commands|borderStyle=solid}
-ls -al /dev/dri
-total 0
-drwxr-xr-x   3 root root       100 дек 10 11:15 .
-drwxr-xr-x  21 root root      4780 дек 10 14:16 ..
-drwxr-xr-x   2 root root        80 дек 10 11:15 by-path
-crw-rw----+  1 root video 226,   0 дек 10 11:15 card0
-crw-rw----+  1 root video 226, 128 дек 10 11:15 renderD128
-
-ls -al /dev | grep nvidia
+```
+В данном случае версия драйвера 435.21. Необходимо скачать инсталлятор драйвера с такой же версией с сайта NVIDIA.
+Аналогично нужно определить мажорные номера символьных устройств, ассоциированных с графическими устройствами NVIDIA в хостовой системе - в данном случае это 195 и 234:
+```
+ls -l /dev | grep nvidia
 crw-rw-rw-   1 root root    195,   0 дек 10 11:15 nvidia0
 crw-rw-rw-   1 root root    195, 255 дек 10 11:15 nvidiactl
 crw-rw-rw-   1 root root    195, 254 дек 10 11:15 nvidia-modeset
 crw-rw-rw-   1 root root    234,   0 дек 10 11:15 nvidia-uvm
 crw-rw-rw-   1 root root    234,   1 дек 10 11:15 nvidia-uvm-tools
-{code}
-
-В конфигурационный файл добавляем строки, которые пробрасывают графические устройства и разрешают работу с ними:
-
-{code::title=Commands|borderStyle=solid}
+```
+В конфигурационный файл необходимо добавить следующие строки:
+```
 lxc.cgroup.devices.allow = c 195:* rwm
-lxc.cgroup.devices.allow = c 226:* rwm
 lxc.cgroup.devices.allow = c 234:* rwm
-lxc.mount.entry = /dev/dri dev/dri none bind,optional,create=dir
 lxc.mount.entry = /dev/nvidia0 dev/nvidia0 none bind,create=file
 lxc.mount.entry = /dev/nvidiactl dev/nvidiactl none bind,create=file
 lxc.mount.entry = /dev/nvidia-modeset dev/nvidia-modeset none bind,create=file
 lxc.mount.entry = /dev/nvidia-uvm dev/nvidia-uvm none bind,create=file
-{code}
-
-Запускаем контейнер, консоль контейнера и производим установку драйверов, при установке драйверов указывается ключ \--no-kernel-module, так как модули ядра уже установлены. В процессе установки нужно соглашаться на все предложенные пункты. После установки драйверов можно запустить nvidia-smi и glxgears для проверки.
-
-{code::title=Commands|borderStyle=solid}
-sudo lxc-start centos7
-sudo lxc-console centos7
+```
+После запуска контейнера, нужно скопировать инсталлятор драйвера внутрь контейнера и произвести установку с ключом --no-kernel-module, так как модули ядра уже установлены в хостовой системе. В процессе установки нужно соглашаться на все предложенные пункты. После установки драйверов можно запустить nvidia-smi и glxgears для проверки.
+```
 [cad@centos7 ~]$ sudo NVIDIA-Linux-x86_64-435.21.run --no-kernel-module
 [cad@centos7 ~]$ nvidia-smi
 [cad@centos7 ~]$ glxgears
-{code}
-
-Установщик драйвер желательно скопировать в контейнер и не удалять после установки, т.к. если на хосте обновится драйвер, то в контейнере нужжно будет удалить старый при помощи имеющегося установщика и установить новый.
+```
+Установщик драйвер желательно скопировать в контейнер и не удалять после установки, т.к. если на хосте обновится драйвер, то в контейнере нужжно будет удалить старый при помощи имеющегося установщика и установить новый. Удаляется старый драйвер следующим образом:
+```
+[cad@centos7 ~]$ sudo NVIDIA-Linux-x86_64-435.21.run --uninstall
+```

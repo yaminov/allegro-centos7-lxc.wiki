@@ -18,3 +18,16 @@
 Директорию для установки Allegro нужно указать /opt/cad/spb/SPB174, для InstallShield - /opt/cad/spb. Далее будет запущен InstallShield в нем нужно указать путь /opt/cad/spb/SPB174 для установки ПО
 
 ### Переменные окружения
+После установки необходимо создать следующие переменные окружения:
+```
+export PATH=$PATH:/opt/cad/spb/SPB174/tools/bin
+export CDS_LIC_FILE=5280@localhos
+```
+Для того чтобы не создавать их заново каждый раз после перезагрузки, можно добавить переменные окружения в ~/.bash_profile:
+```
+PATH=$PATH:/opt/cad/spb/SPB174/tools/bin
+
+export PATH
+export DISPLAY=:0.0
+export CDS_LIC_FILE=5280@localhost
+```

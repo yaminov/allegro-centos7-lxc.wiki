@@ -15,6 +15,6 @@
 ```
 [cad@centos7 ~]$ /mnt/opt/distr/spb17.4/base/CDROM1/SETUP.SH
 ```
-Директорию для установки InstallShield нужно указать /opt/cad/spb, а в самом InstallShield указать путь /opt/cad/spb/SPB174
+Директорию для установки Allegro нужно указать /opt/cad/spb/SPB174, для InstallShield - /opt/cad/spb. Далее будет запущен InstallShield в нем нужно указать путь /opt/cad/spb/SPB174 для установки ПО
 
 ### Переменные окружения

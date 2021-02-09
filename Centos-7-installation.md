@@ -54,3 +54,4 @@ Kernel 5.4.0-65-generic on an x86_64
 
 centos7 login:
 ```
+Escape-комбинация для возвращения управления в терминал хостовой ОС **ctrl a + q**
